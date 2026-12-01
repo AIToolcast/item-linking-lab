@@ -31,3 +31,11 @@ Documentation reviewed November 15, 2026:
 - [Item linking errors](https://docs.n8n.io/build/work-with-data/reference-data/link-data-items/item-linking-errors/)
 
 No third-party implementation code or paid kit files are included. See [CHANGELOG.md](CHANGELOG.md) for version history. Bug reports and corrections are welcome through GitHub issues; no custom workflow support or promised future updates.
+
+---
+
+## Production n8n Kit & Async Engineering Services
+
+- **Shipping an n8n invoice or data workflow to a client?** Check out our [Invoice Handoff Acceptance Kit for n8n ($49)](https://aitoolcast.com/products/n8n-invoice-handoff-kit/) — importable acceptance workflow, 15 calibration cases, and client-ready HTML handover reports.
+- **Stuck on a broken n8n workflow or flaky mapping bug?** Book a fixed-price 48-hour async sprint at [aitoolcast.com/services](https://aitoolcast.com/services/) ($349 workflow build/fix, $199 data scripts — tested with reproducible fixtures, no calls required).
+- **More free tools:** [AI Extraction Checkup](https://aitoolcast.com/tools/extraction-checkup/) · [Webhook Sequence Fixtures](https://aitoolcast.com/tools/webhook-sequence-fixtures/)

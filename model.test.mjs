@@ -5,9 +5,11 @@ test('explicit original links survive reordering',()=>assert.deepEqual(compare('
 test('first returns a value but misaddresses two customers',()=>assert.deepEqual(compare('reordered','first').map(r=>r.status),['wrong_customer','match','wrong_customer']));
 test('position is wrong for every reordered item',()=>assert.ok(compare('reordered','position').every(r=>r.status==='wrong_customer')));
 test('filter retains original indexes rather than reindexing',()=>{assert.deepEqual(compare('filtered','linked').map(r=>r.selected),['C-202','C-303']);assert.ok(compare('filtered','position').every(r=>r.status==='wrong_customer'));});
+test('sorting before capturing pairedItem index corrupts even linked lookups (@aidan-jast counterexample)',()=>{const rows=compare('stale_after_sort','linked');assert.equal(rows.length,3);assert.ok(rows.every(r=>r.status==='wrong_customer'));});
+test('duplicate join key multiplication flags duplicate_send even when customer ID matches',()=>{const rows=compare('duplicate_join_key','linked');assert.equal(rows.length,4);assert.deepEqual(rows.map(r=>r.status),['match','match','duplicate_send','match']);assert.equal(rows[2].selected,'C-202');});
 test('missing metadata does not silently choose a customer',()=>{const [r]=compare('missing','linked');assert.equal(r.selected,null);assert.equal(r.error,'Missing link');});
 test('first masks missing link without satisfying intended customer',()=>assert.equal(compare('missing','first')[0].status,'wrong_customer'));
 test('aggregate cannot resolve to one source',()=>assert.equal(compare('combined','linked')[0].error,'Ambiguous link'));
 test('positional aggregate requires a business decision, not a claimed match',()=>assert.equal(compare('combined','first')[0].status,'needs_decision'));
 test('unknown and prototype property names rejected',()=>{assert.throws(()=>compare('__proto__','first'));assert.throws(()=>compare('filtered','toString'));});
-test('report is reproducible and labels simulation scope',()=>{assert.deepEqual(report('filtered','linked'),report('filtered','linked'));assert.equal(report('filtered','linked').n8n_runtime_test,false);});
+test('report is reproducible and labels simulation scope',()=>{assert.deepEqual(report('filtered','linked'),report('filtered','linked'));assert.equal(report('filtered','linked').n8n_runtime_test,false);assert.equal(report('filtered','linked').version,'0.2.0');});

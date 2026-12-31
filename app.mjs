@@ -1,6 +1,6 @@
 import {customers, scenarios, compare, report} from './model.mjs';
 const $ = id => document.getElementById(id);
-const labels = {match:'Matches', wrong_customer:'Wrong customer', unresolved:'Cannot resolve', needs_decision:'Choose a rule'};
+const labels = {match:'Matches', wrong_customer:'Wrong customer', duplicate_send:'Duplicate send', unresolved:'Cannot resolve', needs_decision:'Choose a rule'};
 function render() {
   const scenario = $('scenario').value, method = $('method').value;
   const rows = compare(scenario, method);
@@ -12,11 +12,11 @@ function render() {
     tr.lastChild.className = row.status === 'match' ? 'good-text' : 'bad';
     return tr;
   }));
-  const wrong = rows.filter(r=>r.status==='wrong_customer').length, unresolved=rows.filter(r=>r.status==='unresolved').length;
+  const wrong = rows.filter(r=>r.status==='wrong_customer').length, dup = rows.filter(r=>r.status==='duplicate_send').length, unresolved=rows.filter(r=>r.status==='unresolved').length;
   const allMatch=rows.every(r=>r.status==='match');
   $('summary').className=allMatch?'good':'';
-  $('summary').textContent=allMatch ? 'Every selected customer matches the intended customer in this example.' : wrong ? `${wrong} of ${rows.length} outputs select the wrong customer. An email value is not proof of a correct match.` : unresolved ? 'The recorded links do not identify one customer. Stop and inspect the mapping.' : 'Selecting a value does not decide which customer a combined output should represent.';
-  const lessons={first:'Selecting .first() always chooses Ada here. That is appropriate only when the first input is intentionally the target; it does not repair a missing customer relationship.',position:'Selecting by output position assumes the input and output positions mean the same thing. Reordering or filtering can break that assumption.',linked:'Following the recorded link preserves these explicit relationships after reordering or filtering. Missing or multiple links need a deliberate fix; assigning any convenient index is not a safe repair.'};
+  $('summary').textContent=allMatch ? 'Every selected customer matches the intended customer in this example.' : wrong ? `${wrong} of ${rows.length} outputs select the wrong customer. An email value is not proof of a correct match.` : dup ? `${dup} multiplied row targets the right customer a second time—deduplicate join keys before merging to avoid duplicate sends.` : unresolved ? 'The recorded links do not identify one customer. Stop and inspect the mapping.' : 'Selecting a value does not decide which customer a combined output should represent.';
+  const lessons={first:'Selecting .first() always chooses Ada here. That is appropriate only when the first input is intentionally the target; it does not repair a missing customer relationship.',position:'Selecting by output position assumes the input and output positions mean the same thing. Reordering, filtering, or key-multiplication breaks that assumption.',linked:'Following the recorded link preserves relationships ONLY if pairedItem was captured before sorting/reordering. If a Code node sorts $input.all() before stamping pairedItem: { item: i }—or if a Merge multiplies duplicate keys—even .item lookups silently fail.'};
   $('lesson').textContent=lessons[method];
   $('expression').textContent={first:"$('Customers').first().json.email",position:"$('Customers').all()[$itemIndex].json.email",linked:"$('Customers').item.json.email"}[method];
   $('download-status').textContent='';
